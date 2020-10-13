@@ -1,0 +1,134 @@
+*_það er ekki hægt að gera seini verkefnin útaf covid19 vorum ekki með þessa skinjara_*
+
+3.4
+video:
+vonadni er hægt að horfa a þetta með þessum link:
+https://www.facebook.com/messenger_media/?thread_id=100014713725955&attachment_id=980821112329721&message_id=mid.%24cAAAAAOc6TZB7LpNKPl0_U3G-pnH3
+
+3.5
+koði:
+from gpiozero import LED, Button
+
+led = LED(17)
+button = Button(2)
+while (condition) {
+  button.when_pressed = led.on
+  button.when_released = led.off
+}
+
+koði a sima:
+from bluedot import BlueDot
+from signal import pause
+
+def bd1_pressed():
+    print("BlueDot 1 pressed")
+
+def bd2_pressed():
+    print("BlueDot 2 pressed")
+
+bd1 = BlueDot(port = 1)
+bd2 = BlueDot(port = 2)
+
+bd1.when_pressed = bd1_pressed
+bd2.when_pressed = bd2_pressed
+
+pause()
+
+3.7)
+from bluedot import BlueDot
+bd = BlueDot()
+bd.color = (0, 255, 0)
+
+3.8)
+1.Hvað er SPI? Hverjir eru helstu kostir og ókostir?:
+*_The Serial Peripheral Interface (SPI) is a synchronous serial communication interface specification used for short-distance communication, primarily in embedded systems._*
+
+2.Hvenær er betra að nota SPI fremur en Serial Ports (TX og RX)?
+*_It has complete flexibility for the bits transferred i.e. not limited to 8 bit word. It has very simple hardware interfacing. Not limited to any maximum clock speed, enabling potentially high speed._*
+
+3.Hver er helsti munurinn á SPI og I2C og hvenær myndir þú frekar nota SPI?
+*_Overall, SPI is better for high speed and low power applications, while I2C is better suited for communication with a large number of peripherals, as well as in situations involving dynamic changing of the primary device role among peripherals on the I2C bus_*
+
+3.9
+*_það er ekki hægt að gera seini verkefnin útaf covid19 vorum ekki með þessa skinjara_*
+https://www.facebook.com/messenger_media/?thread_id=100014713725955&attachment_id=980821112329721&message_id=mid.%24cAAAAAOc6TZB7LpNKPl0_U3G-pnH3
+
+transmiter code:
+//Include Libraries
+#include <SPI.h>
+#include <nRF24L01.h>
+#include <RF24.h>
+
+//create an RF24 object
+RF24 radio(9, 8);  // CE, CSN
+
+//address through which two modules communicate.
+const byte address[6] = "00001";
+
+void setup()
+{
+  radio.begin();
+  
+  //set the address
+  radio.openWritingPipe(address);
+  
+  //Set module as transmitter
+  radio.stopListening();
+}
+void loop()
+{
+  //Send message to receiver
+  const char text[] = "Hello World";
+  radio.write(&text, sizeof(text));
+  
+  delay(1000);
+}
+
+
+reciver code:
+//Include Libraries
+#include <SPI.h>
+#include <nRF24L01.h>
+#include <RF24.h>
+
+//create an RF24 object
+RF24 radio(9, 8);  // CE, CSN
+
+//address through which two modules communicate.
+const byte address[6] = "00001";
+
+void setup()
+{
+  while (!Serial);
+    Serial.begin(9600);
+  
+  radio.begin();
+  
+  //set the address
+  radio.openReadingPipe(0, address);
+  
+  //Set module as receiver
+  radio.startListening();
+}
+
+void loop()
+{
+  //Read the data if available in buffer
+  if (radio.available())
+  {
+    char text[32] = {0};
+    radio.read(&text, sizeof(text));
+    Serial.println(text);
+  }
+}
+
+
+3.10. á samt að vera 4.
+https://www.facebook.com/messenger_media/?thread_id=100014713725955&attachment_id=980821112329721&message_id=mid.%24cAAAAAOc6TZB7LpNKPl0_U3G-pnH3
+
+*_það er ekki hægt að gera seini verkefnin útaf covid19 vorum ekki með þessa skinjara_*
+
+
+
+ 
+
