@@ -1,3 +1,6 @@
+https://github.com/arnarbb/vsm4/wiki/verkefni-4
+
+### verkefnið er fyrir ofan
 1)
 
 
